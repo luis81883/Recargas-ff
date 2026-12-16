@@ -1,0 +1,796 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Recargas FF | Diamantes Free Fire al Instante</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: #0b0f19;
+      color: #f8fafc;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .glass {
+      background: rgba(17, 24, 39, 0.85);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .gold-gradient {
+      background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+    }
+    .card-selected {
+      border-color: #f59e0b !important;
+      background: rgba(245, 158, 11, 0.12) !important;
+      box-shadow: 0 0 0 1px #f59e0b;
+    }
+  </style>
+</head>
+<body class="min-h-screen pb-24">
+
+  <!-- Barra superior -->
+  <header class="sticky top-0 z-40 glass border-b border-slate-800">
+    <div class="max-w-lg mx-auto px-4 py-3 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl gold-gradient flex items-center justify-center font-extrabold text-slate-950 text-lg shadow-lg">
+          💎
+        </div>
+        <div>
+          <h1 class="font-extrabold text-base tracking-tight text-white leading-none">RECARGAS FF</h1>
+          <span class="text-[11px] text-amber-400 font-medium">Entrega rápida • 24/7</span>
+        </div>
+      </div>
+
+      <div id="header-actions" class="flex items-center gap-2">
+        <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700">
+          Entrar
+        </button>
+        <button onclick="openAuthModal('register')" class="px-3.5 py-1.5 rounded-lg gold-gradient text-xs font-bold text-slate-950 shadow">
+          Crear cuenta
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main class="max-w-lg mx-auto px-4 pt-4 space-y-5">
+
+    <!-- Tarjeta de Billetera -->
+    <section class="glass rounded-2xl p-4 relative overflow-hidden">
+      <div class="flex items-center justify-between">
+        <div>
+          <p class="text-xs text-slate-400 font-medium">Saldo disponible en billetera</p>
+          <div class="flex items-baseline gap-1.5 mt-1">
+            <span id="wallet-balance" class="text-3xl font-extrabold text-white">$0.00</span>
+            <span class="text-xs text-amber-400 font-semibold">USD</span>
+          </div>
+          <p id="user-email-badge" class="text-[11px] text-slate-400 mt-1">Inicia sesión para recargar y comprar</p>
+        </div>
+
+        <button onclick="openTopupModal()" class="px-4 py-2.5 rounded-xl gold-gradient text-slate-950 font-bold text-xs shadow-lg active:scale-95 transition">
+          + Recargar Saldo
+        </button>
+      </div>
+    </section>
+
+    <!-- Navegación de pestañas -->
+    <nav class="grid grid-cols-3 gap-2 bg-slate-900/90 p-1 rounded-xl border border-slate-800">
+      <button id="tab-store" onclick="switchTab('store')" class="py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition">
+        Tienda FF
+      </button>
+      <button id="tab-orders" onclick="switchTab('orders')" class="py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition">
+        Mis Pedidos
+      </button>
+      <button id="tab-admin" onclick="switchTab('admin')" class="hidden py-2 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 transition">
+        Panel Admin
+      </button>
+    </nav>
+
+    <!-- VISTA 1: TIENDA -->
+    <div id="view-store" class="space-y-4">
+      <!-- ID del Jugador -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <label class="text-xs font-bold uppercase tracking-wider text-amber-400">1. ID de Jugador Free Fire</label>
+          <span class="text-[11px] text-slate-400">Solo números</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+          <input id="ff-player-id" type="number" inputmode="numeric" placeholder="Ej: 1234567890"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+          <input id="ff-player-nick" type="text" placeholder="Apodo en el juego (opcional)"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-amber-500" />
+        </div>
+      </div>
+
+      <!-- Paquetes de Diamantes -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-xs font-bold uppercase tracking-wider text-amber-400">2. Elige tu paquete</h2>
+          <span class="text-[11px] text-slate-400">Precios en USD</span>
+        </div>
+
+        <div id="packages-grid" class="grid grid-cols-2 gap-2.5">
+          <!-- Se llena por JS -->
+        </div>
+
+        <button onclick="buyDiamonds()" class="w-full mt-2 py-3.5 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg active:scale-[0.99] transition">
+          Comprar con mi Saldo
+        </button>
+      </div>
+    </div>
+
+    <!-- VISTA 2: HISTORIAL DEL CLIENTE -->
+    <div id="view-orders" class="hidden space-y-4">
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Mis Compras de Diamantes</h2>
+        <div id="my-orders-list" class="space-y-2.5 text-xs text-slate-400">
+          Inicia sesión para ver tus pedidos.
+        </div>
+      </div>
+
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <h2 class="text-sm font-bold text-white">Mis Reportes de Pago (Saldo)</h2>
+        <div id="my-topups-list" class="space-y-2.5 text-xs text-slate-400">
+          Inicia sesión para ver tus recargas de saldo.
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA 3: PANEL ADMINISTRADOR -->
+    <div id="view-admin" class="hidden space-y-4">
+      <!-- Configuración rápida de Telegram -->
+      <details class="glass rounded-2xl p-4">
+        <summary class="text-xs font-bold text-amber-400 cursor-pointer">
+          ⚙️ Configurar Alertas de Telegram (Opcional)
+        </summary>
+        <div class="mt-3 space-y-2.5">
+          <p class="text-[11px] text-slate-400">Pega aquí tu Bot Token y Chat ID para recibir avisos al instante en Telegram cuando un cliente reporte pago o compre diamantes.</p>
+          <input id="tg-token" type="text" placeholder="Bot Token (Ej: 123456:ABC-DEF...)"
+            class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+          <input id="tg-chatid" type="text" placeholder="Tu Chat ID (Ej: 987654321)"
+            class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-700 text-xs text-white" />
+          <button onclick="saveTelegramConfig()" class="w-full py-2 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs">
+            Guardar Telegram
+          </button>
+        </div>
+      </details>
+
+      <!-- Recargas de saldo pendientes -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-emerald-400">1. Pagos de Saldo por Aprobar</h2>
+          <span id="pending-topups-count" class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[11px] font-bold">0</span>
+        </div>
+        <div id="admin-topups-list" class="space-y-2.5 text-xs text-slate-400">
+          No hay pagos pendientes.
+        </div>
+      </div>
+
+      <!-- Pedidos de diamantes pendientes -->
+      <div class="glass rounded-2xl p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h2 class="text-sm font-bold text-amber-400">2. Diamantes por Entregar</h2>
+          <span id="pending-orders-count" class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-[11px] font-bold">0</span>
+        </div>
+        <div id="admin-orders-list" class="space-y-2.5 text-xs text-slate-400">
+          No hay pedidos pendientes.
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL: RECARGAR SALDO -->
+  <div id="topup-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-lg rounded-t-3xl sm:rounded-3xl p-5 max-h-[90vh] overflow-y-auto space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold text-white">Recargar Saldo a Billetera</h3>
+        <button onclick="closeTopupModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <!-- Selector de método -->
+      <div>
+        <label class="block text-xs font-semibold text-slate-300 mb-1.5">Selecciona método de pago:</label>
+        <div class="grid grid-cols-3 gap-2">
+          <button type="button" onclick="selectPaymentMethod('Pago Móvil')" id="pm-btn-movil" class="pm-btn py-2 px-2 rounded-xl border border-amber-500 bg-amber-500/15 text-xs font-bold text-amber-300">
+            Pago Móvil
+          </button>
+          <button type="button" onclick="selectPaymentMethod('Binance')" id="pm-btn-binance" class="pm-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-semibold text-slate-300">
+            Binance
+          </button>
+          <button type="button" onclick="selectPaymentMethod('Zinli')" id="pm-btn-zinli" class="pm-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-semibold text-slate-300">
+            Zinli
+          </button>
+        </div>
+      </div>
+
+      <!-- Datos de cobro dinámicos -->
+      <div id="payment-details-box" class="rounded-2xl bg-slate-950 border border-slate-800 p-3.5 space-y-2 text-xs">
+        <!-- Se llena por JS -->
+      </div>
+
+      <!-- Formulario de reporte -->
+      <form onsubmit="submitTopup(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Monto equivalente en USD ($)</label>
+          <input id="topup-amount" type="number" step="0.01" min="0.5" required placeholder="Ej: 5.00"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Número de Referencia / Comprobante</label>
+          <input id="topup-ref" type="text" required placeholder="Últimos 6 dígitos o ID de transacción"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Nota adicional (Ej: monto enviado en Bs)</label>
+          <input id="topup-note" type="text" placeholder="Opcional: Ej. Enviados 260 Bs"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+
+        <button type="submit" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm shadow-lg">
+          Reportar Pago
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: LOGIN / REGISTRO -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-slate-900 border border-slate-800 w-full max-w-sm rounded-3xl p-5 space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 id="auth-title" class="text-base font-extrabold text-white">Iniciar Sesión</h3>
+        <button onclick="closeAuthModal()" class="w-8 h-8 rounded-full bg-slate-800 text-slate-300 font-bold">✕</button>
+      </div>
+
+      <form onsubmit="handleAuth(event)" class="space-y-3">
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Correo electrónico</label>
+          <input id="auth-email" type="email" required placeholder="tucorreo@gmail.com"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+        <div>
+          <label class="block text-xs text-slate-300 mb-1">Contraseña (mínimo 6 caracteres)</label>
+          <input id="auth-pass" type="password" minlength="6" required placeholder="••••••"
+            class="w-full px-3.5 py-2.5 rounded-xl bg-slate-950 border border-slate-700 text-sm text-white" />
+        </div>
+        <button id="auth-submit-btn" type="submit" class="w-full py-3 rounded-xl gold-gradient text-slate-950 font-extrabold text-sm">
+          Entrar
+        </button>
+      </form>
+
+      <p class="text-center text-xs text-slate-400">
+        <button type="button" onclick="toggleAuthMode()" id="auth-switch-text" class="text-amber-400 font-semibold underline">
+          ¿No tienes cuenta? Regístrate aquí
+        </button>
+      </p>
+    </div>
+  </div>
+
+  <!-- Toast de notificación -->
+  <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden px-4 py-2.5 rounded-xl bg-slate-800 border border-amber-500/40 text-xs font-semibold text-white shadow-2xl"></div>
+
+  <!-- Firebase SDK -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDoc,
+      setDoc,
+      addDoc,
+      updateDoc,
+      collection,
+      query,
+      where,
+      onSnapshot,
+      serverTimestamp,
+      increment
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    // ==========================================
+    // CONFIGURACIÓN DE TU PROYECTO FIREBASE
+    // ==========================================
+    const firebaseConfig = {
+      apiKey: "AIzaSyAdoWr5XoqpLq6KWPazM5_nfpfl0-z9-gE",
+      authDomain: "recargas-ff-56f27.firebaseapp.com",
+      projectId: "recargas-ff-56f27",
+      storageBucket: "recargas-ff-56f27.firebasestorage.app",
+      messagingSenderId: "1078810492307",
+      appId: "1:1078810492307:web:f865ab1272ba16f1453c66",
+      measurementId: "G-38PMCRDCHF"
+    };
+
+    // Correo de Administrador
+    const ADMIN_EMAIL = "luiferleguia83@gmail.com";
+
+    // Tus Datos de Pago
+    const PAYMENT_METHODS = {
+      "Pago Móvil": {
+        title: "Pago Móvil • Banco de Venezuela",
+        lines: [
+          { label: "Banco", value: "Banco de Venezuela (0102)" },
+          { label: "Cédula", value: "20938273" },
+          { label: "Teléfono", value: "04247703250" }
+        ],
+        copyText: "0102 20938273 04247703250"
+      },
+      "Binance": {
+        title: "Binance Pay (USDT)",
+        lines: [
+          { label: "Binance ID", value: "1258479922" }
+        ],
+        copyText: "1258479922"
+      },
+      "Zinli": {
+        title: "Zinli (USD)",
+        lines: [
+          { label: "Correo Zinli", value: "Caroatencio23@gmail.com" }
+        ],
+        copyText: "Caroatencio23@gmail.com"
+      }
+    };
+
+    // Catálogo de Paquetes Free Fire (Puedes editar precios aquí)
+    const PACKAGES = [
+      { id: "ff_100", name: "100 + 10 💎", desc: "Recarga rápida", price: 1.10 },
+      { id: "ff_310", name: "310 + 31 💎", desc: "Más vendido", price: 3.20 },
+      { id: "ff_520", name: "520 + 52 💎", desc: "Pack medio", price: 5.20 },
+      { id: "ff_1060", name: "1060 + 106 💎", desc: "Pack pro", price: 10.30 },
+      { id: "ff_2180", name: "2180 + 218 💎", desc: "Pack élite", price: 20.50 },
+      { id: "ff_sem", name: "Tarjeta Semanal", desc: "Membresía 7 días", price: 2.10 },
+      { id: "ff_men", name: "Tarjeta Mensual", desc: "Membresía 30 días", price: 9.80 },
+      { id: "ff_pase", name: "Pase Booyah", desc: "Temporada actual", price: 3.50 }
+    ];
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    let currentUser = null;
+    let currentBalance = 0;
+    let selectedPackage = PACKAGES[0];
+    let selectedMethod = "Pago Móvil";
+    let authMode = "login";
+
+    // Toast helper
+    window.showToast = (msg) => {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      setTimeout(() => el.classList.add("hidden"), 3200);
+    };
+
+    window.copyText = (txt) => {
+      navigator.clipboard.writeText(txt);
+      showToast("Copiado: " + txt);
+    };
+
+    // Render paquetes
+    function renderPackages() {
+      const grid = document.getElementById("packages-grid");
+      grid.innerHTML = PACKAGES.map(pkg => `
+        <button type="button" onclick="selectPkg('${pkg.id}')"
+          class="p-3 rounded-xl border border-slate-800 bg-slate-950/90 text-left transition ${selectedPackage.id === pkg.id ? 'card-selected' : 'hover:border-slate-700'}">
+          <div class="font-extrabold text-sm text-white">${pkg.name}</div>
+          <div class="text-[11px] text-slate-400 mt-0.5">${pkg.desc}</div>
+          <div class="mt-2 inline-block px-2 py-0.5 rounded-md bg-amber-500/15 text-amber-400 font-extrabold text-xs">
+            $${pkg.price.toFixed(2)}
+          </div>
+        </button>
+      `).join("");
+    }
+
+    window.selectPkg = (id) => {
+      selectedPackage = PACKAGES.find(p => p.id === id) || PACKAGES[0];
+      renderPackages();
+    };
+
+    // Métodos de pago modal
+    window.selectPaymentMethod = (method) => {
+      selectedMethod = method;
+      document.querySelectorAll(".pm-btn").forEach(btn => {
+        btn.className = "pm-btn py-2 px-2 rounded-xl border border-slate-700 bg-slate-950 text-xs font-semibold text-slate-300";
+      });
+      const mapId = { "Pago Móvil": "pm-btn-movil", "Binance": "pm-btn-binance", "Zinli": "pm-btn-zinli" };
+      const activeBtn = document.getElementById(mapId[method]);
+      if (activeBtn) {
+        activeBtn.className = "pm-btn py-2 px-2 rounded-xl border border-amber-500 bg-amber-500/15 text-xs font-bold text-amber-300";
+      }
+
+      const data = PAYMENT_METHODS[method];
+      const box = document.getElementById("payment-details-box");
+      box.innerHTML = `
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2">
+          <span class="font-bold text-amber-400">${data.title}</span>
+          <button type="button" onclick="copyText('${data.copyText}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-[11px] font-bold text-white hover:bg-slate-700">
+            Copiar datos
+          </button>
+        </div>
+        <div class="space-y-1 pt-1">
+          ${data.lines.map(l => `
+            <div class="flex justify-between">
+              <span class="text-slate-400">${l.label}:</span>
+              <span class="font-bold text-white select-all">${l.value}</span>
+            </div>
+          `).join("")}
+        </div>
+      `;
+    };
+
+    // Modales y Tabs
+    window.switchTab = (tab) => {
+      ["store", "orders", "admin"].forEach(t => {
+        document.getElementById("view-" + t).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById("tab-" + t);
+        if (t === tab) {
+          btn.className = "py-2 rounded-lg text-xs font-bold bg-amber-500 text-slate-950 transition";
+        } else {
+          btn.className = t === "admin"
+            ? "py-2 rounded-lg text-xs font-bold text-emerald-400 hover:text-emerald-300 transition"
+            : "py-2 rounded-lg text-xs font-semibold text-slate-400 hover:text-white transition";
+        }
+      });
+    };
+
+    window.openTopupModal = () => {
+      if (!currentUser) return openAuthModal("login");
+      selectPaymentMethod(selectedMethod);
+      document.getElementById("topup-modal").classList.remove("hidden");
+    };
+    window.closeTopupModal = () => document.getElementById("topup-modal").classList.add("hidden");
+
+    window.openAuthModal = (mode) => {
+      authMode = mode;
+      updateAuthUI();
+      document.getElementById("auth-modal").classList.remove("hidden");
+    };
+    window.closeAuthModal = () => document.getElementById("auth-modal").classList.add("hidden");
+
+    window.toggleAuthMode = () => {
+      authMode = authMode === "login" ? "register" : "login";
+      updateAuthUI();
+    };
+
+    function updateAuthUI() {
+      document.getElementById("auth-title").textContent = authMode === "login" ? "Iniciar Sesión" : "Crear Cuenta Nueva";
+      document.getElementById("auth-submit-btn").textContent = authMode === "login" ? "Entrar" : "Registrarme";
+      document.getElementById("auth-switch-text").textContent = authMode === "login"
+        ? "¿No tienes cuenta? Regístrate aquí"
+        : "¿Ya tienes cuenta? Inicia sesión";
+    }
+
+    // Autenticación
+    window.handleAuth = async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("auth-email").value.trim();
+      const pass = document.getElementById("auth-pass").value;
+
+      try {
+        if (authMode === "register") {
+          const cred = await createUserWithEmailAndPassword(auth, email, pass);
+          await setDoc(doc(db, "users", cred.user.uid), {
+            email: email.toLowerCase(),
+            balance: 0,
+            createdAt: serverTimestamp()
+          });
+          showToast("¡Cuenta creada con éxito!");
+        } else {
+          await signInWithEmailAndPassword(auth, email, pass);
+          showToast("¡Bienvenido de nuevo!");
+        }
+        closeAuthModal();
+      } catch (err) {
+        showToast("Error: " + (err.code === "auth/invalid-credential" ? "Correo o contraseña incorrectos" : err.message));
+      }
+    };
+
+    window.logoutUser = async () => {
+      await signOut(auth);
+      showToast("Sesión cerrada");
+    };
+
+    // Telegram helper
+    window.saveTelegramConfig = () => {
+      const token = document.getElementById("tg-token").value.trim();
+      const chatId = document.getElementById("tg-chatid").value.trim();
+      localStorage.setItem("ff_tg_token", token);
+      localStorage.setItem("ff_tg_chatid", chatId);
+      showToast("Configuración de Telegram guardada");
+    };
+
+    async function notifyTelegram(message) {
+      const token = localStorage.getItem("ff_tg_token");
+      const chatId = localStorage.getItem("ff_tg_chatid");
+      if (!token || !chatId) return;
+      try {
+        await fetch(`https://api.telegram.org/bot${token}/sendMessage`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ chat_id: chatId, text: message, parse_mode: "HTML" })
+        });
+      } catch (_) {}
+    }
+
+    // Reportar recarga de saldo
+    window.submitTopup = async (e) => {
+      e.preventDefault();
+      if (!currentUser) return openAuthModal("login");
+
+      const amount = parseFloat(document.getElementById("topup-amount").value);
+      const ref = document.getElementById("topup-ref").value.trim();
+      const note = document.getElementById("topup-note").value.trim();
+
+      if (isNaN(amount) || amount <= 0) return showToast("Ingresa un monto válido");
+
+      try {
+        await addDoc(collection(db, "topups"), {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          method: selectedMethod,
+          amount,
+          reference: ref,
+          note,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        await notifyTelegram(
+          `💰 <b>NUEVO PAGO REPORTADO</b>\nUsuario: ${currentUser.email}\nMétodo: ${selectedMethod}\nMonto: $${amount.toFixed(2)}\nRef: ${ref}\nNota: ${note || "Ninguna"}`
+        );
+
+        e.target.reset();
+        closeTopupModal();
+        showToast("Pago reportado. Espera aprobación del admin.");
+        switchTab("orders");
+      } catch (err) {
+        showToast("Error al reportar pago: " + err.message);
+      }
+    };
+
+    // Comprar diamantes con saldo
+    window.buyDiamonds = async () => {
+      if (!currentUser) return openAuthModal("login");
+
+      const playerId = document.getElementById("ff-player-id").value.trim();
+      const playerNick = document.getElementById("ff-player-nick").value.trim();
+
+      if (!playerId || playerId.length < 5) {
+        return showToast("Ingresa un ID de Free Fire válido");
+      }
+      if (currentBalance < selectedPackage.price) {
+        return showToast("Saldo insuficiente. Recarga tu billetera primero.");
+      }
+
+      try {
+        await updateDoc(doc(db, "users", currentUser.uid), {
+          balance: increment(-selectedPackage.price)
+        });
+
+        await addDoc(collection(db, "orders"), {
+          uid: currentUser.uid,
+          email: currentUser.email,
+          playerId,
+          playerNick,
+          packageName: selectedPackage.name,
+          price: selectedPackage.price,
+          status: "pending",
+          createdAt: serverTimestamp()
+        });
+
+        await notifyTelegram(
+          `💎 <b>NUEVO PEDIDO FREE FIRE</b>\nCliente: ${currentUser.email}\nID Jugador: <code>${playerId}</code>\nApodo: ${playerNick || "N/A"}\nPaquete: ${selectedPackage.name}\nPrecio: $${selectedPackage.price.toFixed(2)}`
+        );
+
+        showToast("¡Pedido enviado! Tus diamantes van en camino.");
+        switchTab("orders");
+      } catch (err) {
+        showToast("Error al procesar compra: " + err.message);
+      }
+    };
+
+    // Acciones del Administrador
+    window.approveTopup = async (topupId, uid, amount) => {
+      try {
+        await updateDoc(doc(db, "topups", topupId), { status: "approved" });
+        await updateDoc(doc(db, "users", uid), { balance: increment(Number(amount)) });
+        showToast("Saldo acreditado al usuario");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    };
+
+    window.rejectTopup = async (topupId) => {
+      try {
+        await updateDoc(doc(db, "topups", topupId), { status: "rejected" });
+        showToast("Pago rechazado");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    };
+
+    window.completeOrder = async (orderId) => {
+      try {
+        await updateDoc(doc(db, "orders", orderId), { status: "completed" });
+        showToast("Pedido marcado como entregado");
+      } catch (err) {
+        showToast("Error: " + err.message);
+      }
+    };
+
+    // Escuchar sesión y datos en tiempo real
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      const headerActions = document.getElementById("header-actions");
+      const adminTab = document.getElementById("tab-admin");
+
+      if (!user) {
+        currentBalance = 0;
+        document.getElementById("wallet-balance").textContent = "$0.00";
+        document.getElementById("user-email-badge").textContent = "Inicia sesión para recargar y comprar";
+        adminTab.classList.add("hidden");
+        headerActions.innerHTML = `
+          <button onclick="openAuthModal('login')" class="px-3.5 py-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-xs font-semibold text-white border border-slate-700">Entrar</button>
+          <button onclick="openAuthModal('register')" class="px-3.5 py-1.5 rounded-lg gold-gradient text-xs font-bold text-slate-950 shadow">Crear cuenta</button>
+        `;
+        return;
+      }
+
+      // Asegurar documento del usuario
+      const userRef = doc(db, "users", user.uid);
+      const snap = await getDoc(userRef);
+      if (!snap.exists()) {
+        await setDoc(userRef, { email: user.email.toLowerCase(), balance: 0, createdAt: serverTimestamp() });
+      }
+
+      document.getElementById("user-email-badge").textContent = user.email;
+      headerActions.innerHTML = `
+        <button onclick="logoutUser()" class="px-3 py-1.5 rounded-lg bg-slate-800 hover:bg-red-950 text-xs font-semibold text-slate-300 border border-slate-700">Salir</button>
+      `;
+
+      // Escuchar saldo
+      onSnapshot(userRef, (docSnap) => {
+        if (docSnap.exists()) {
+          currentBalance = Number(docSnap.data().balance || 0);
+          document.getElementById("wallet-balance").textContent = "$" + currentBalance.toFixed(2);
+        }
+      });
+
+      // Escuchar pedidos del usuario
+      onSnapshot(query(collection(db, "orders"), where("uid", "==", user.uid)), (snapshot) => {
+        const list = document.getElementById("my-orders-list");
+        if (snapshot.empty) {
+          list.innerHTML = `<p class="text-slate-500">Aún no has comprado diamantes.</p>`;
+          return;
+        }
+        list.innerHTML = snapshot.docs.map(d => {
+          const o = d.data();
+          const badge = o.status === "completed"
+            ? `<span class="px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-400 font-bold">Entregado</span>`
+            : `<span class="px-2 py-0.5 rounded bg-amber-500/20 text-amber-400 font-bold">En proceso</span>`;
+          return `
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-white">${o.packageName} • $${Number(o.price).toFixed(2)}</div>
+                <div class="text-[11px] text-slate-400">ID: ${o.playerId} ${o.playerNick ? `(${o.playerNick})` : ""}</div>
+              </div>
+              ${badge}
+            </div>
+          `;
+        }).join("");
+      });
+
+      // Escuchar recargas de saldo del usuario
+      onSnapshot(query(collection(db, "topups"), where("uid", "==", user.uid)), (snapshot) => {
+        const list = document.getElementById("my-topups-list");
+        if (snapshot.empty) {
+          list.innerHTML = `<p class="text-slate-500">No tienes reportes de pago aún.</p>`;
+          return;
+        }
+        list.innerHTML = snapshot.docs.map(d => {
+          const t = d.data();
+          const colors = {
+            approved: "bg-emerald-500/20 text-emerald-400",
+            rejected: "bg-red-500/20 text-red-400",
+            pending: "bg-amber-500/20 text-amber-400"
+          };
+          const labels = { approved: "Aprobado", rejected: "Rechazado", pending: "Verificando" };
+          return `
+            <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 flex items-center justify-between">
+              <div>
+                <div class="font-bold text-white">$${Number(t.amount).toFixed(2)} • ${t.method}</div>
+                <div class="text-[11px] text-slate-400">Ref: ${t.reference}</div>
+              </div>
+              <span class="px-2 py-0.5 rounded font-bold ${colors[t.status] || colors.pending}">
+                ${labels[t.status] || "Pendiente"}
+              </span>
+            </div>
+          `;
+        }).join("");
+      });
+
+      // Activar panel si es Administrador
+      if (user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+        adminTab.classList.remove("hidden");
+        document.getElementById("tg-token").value = localStorage.getItem("ff_tg_token") || "";
+        document.getElementById("tg-chatid").value = localStorage.getItem("ff_tg_chatid") || "";
+
+        // Escuchar pagos pendientes para aprobar
+        onSnapshot(query(collection(db, "topups"), where("status", "==", "pending")), (snapshot) => {
+          document.getElementById("pending-topups-count").textContent = snapshot.size;
+          const box = document.getElementById("admin-topups-list");
+          if (snapshot.empty) {
+            box.innerHTML = `<p class="text-slate-500">No hay pagos pendientes por aprobar.</p>`;
+            return;
+          }
+          box.innerHTML = snapshot.docs.map(d => {
+            const t = d.data();
+            return `
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="flex justify-between items-start">
+                  <div>
+                    <div class="font-bold text-white text-sm">$${Number(t.amount).toFixed(2)} USD • ${t.method}</div>
+                    <div class="text-[11px] text-slate-400">Cliente: ${t.email}</div>
+                    <div class="text-[11px] text-amber-400 font-semibold">Ref: ${t.reference} ${t.note ? `• ${t.note}` : ""}</div>
+                  </div>
+                </div>
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                  <button onclick="approveTopup('${d.id}', '${t.uid}', ${t.amount})" class="py-1.5 rounded-lg bg-emerald-600 text-white font-bold">
+                    ✓ Aprobar Saldo
+                  </button>
+                  <button onclick="rejectTopup('${d.id}')" class="py-1.5 rounded-lg bg-red-900/70 text-red-200 font-bold">
+                    ✕ Rechazar
+                  </button>
+                </div>
+              </div>
+            `;
+          }).join("");
+        });
+
+        // Escuchar pedidos de diamantes pendientes
+        onSnapshot(query(collection(db, "orders"), where("status", "==", "pending")), (snapshot) => {
+          document.getElementById("pending-orders-count").textContent = snapshot.size;
+          const box = document.getElementById("admin-orders-list");
+          if (snapshot.empty) {
+            box.innerHTML = `<p class="text-slate-500">No hay pedidos de diamantes pendientes.</p>`;
+            return;
+          }
+          box.innerHTML = snapshot.docs.map(d => {
+            const o = d.data();
+            return `
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 space-y-2">
+                <div class="flex justify-between items-center">
+                  <div>
+                    <div class="font-bold text-white text-sm">${o.packageName}</div>
+                    <div class="text-xs text-amber-400 font-extrabold">ID Jugador: ${o.playerId}</div>
+                    <div class="text-[11px] text-slate-400">Apodo: ${o.playerNick || "Sin apodo"} • ${o.email}</div>
+                  </div>
+                  <button onclick="copyText('${o.playerId}')" class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-bold text-[11px]">
+                    Copiar ID
+                  </button>
+                </div>
+                <button onclick="completeOrder('${d.id}')" class="w-full py-2 rounded-lg bg-amber-500 text-slate-950 font-extrabold">
+                  ✓ Marcar Diamantes Entregados
+                </button>
+              </div>
+            `;
+          }).join("");
+        });
+      }
+    });
+
+    renderPackages();
+  </script>
+</body>
+</html>
+	◦	
